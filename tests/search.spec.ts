@@ -14,23 +14,29 @@ test.beforeEach(async ({ page }) => {
 test('Поиск по названию не зависит от регистра', async ({ page }) => {
   const search = page.getByRole('textbox', { name: 'Поиск по названию' });
 
-  await search.fill('Блокнот');
-  await search.press('Enter');
+  let namesUpper: string[] = [];
+  await test.step('Поиск «Блокнот»', async () => {
+    await search.fill('Блокнот');
+    await search.press('Enter');
+    const buttons = page.getByRole('button', { name: /^В корзину:/ });
+    await expect(buttons.first()).toBeVisible();
+    namesUpper = await buttons.evaluateAll((els) =>
+      els.map((e) => e.getAttribute('aria-label') ?? e.textContent?.trim() ?? ''),
+    );
+    console.log('UPPER:', JSON.stringify(namesUpper));
+  });
 
-  const buttons = page.getByRole('button', { name: /^В корзину:/ });
-  await expect(buttons.first()).toBeVisible();
-  const namesUpper = await buttons.evaluateAll((els) =>
-    els.map((e) => e.getAttribute('aria-label') ?? e.textContent?.trim() ?? ''),
-  );
-
-  await search.fill('БЛОКНОТ');
-  await search.press('Enter');
-
-  await expect(buttons).toHaveCount(namesUpper.length, { timeout: 10000 });
-
-  const namesLower = await buttons.evaluateAll((els) =>
-    els.map((e) => e.getAttribute('aria-label') ?? e.textContent?.trim() ?? ''),
-  );
+  let namesLower: string[] = [];
+  await test.step('Поиск «БЛОКНОТ»', async () => {
+    await search.fill('БЛОКНОТ');
+    await search.press('Enter');
+    const buttons = page.getByRole('button', { name: /^В корзину:/ });
+    await expect(buttons).toHaveCount(namesUpper.length, { timeout: 10000 });
+    namesLower = await buttons.evaluateAll((els) =>
+      els.map((e) => e.getAttribute('aria-label') ?? e.textContent?.trim() ?? ''),
+    );
+    console.log('LOWER:', JSON.stringify(namesLower));
+  });
 
   expect(namesLower).toEqual(namesUpper);
   expect(namesUpper.length).toBeGreaterThan(0);
