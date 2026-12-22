@@ -1,32 +1,24 @@
 import { defineConfig, devices } from '@playwright/test';
 
-const RUN =
-  process.env.RUN_ID ??
-  new Date()
-    .toLocaleString('sv-SE')
-    .replace(' ', '_')
-    .replace(/:/g, '-');
-
-const RESULTS_DIR = `runs/${RUN}/test-results`;
-const REPORT_DIR = `runs/${RUN}/report`;
-
 export default defineConfig({
   testDir: './tests',
-  outputDir: RESULTS_DIR,
-  fullyParallel: false,
+  forbidOnly: !!process.env.CI,
   workers: 1,
+  fullyParallel: false,
   retries: 0,
-  reporter: [['html', { open: 'never', outputFolder: REPORT_DIR }]],
+  reporter: [
+    ['list'],
+    ['html', { open: 'never', outputFolder: 'playwright-report' }],
+    ['junit', { outputFile: 'junit.xml' }],
+  ],
   use: {
     baseURL: 'https://testing.mtuci.tech',
     trace: 'retain-on-failure',
     screenshot: 'only-on-failure',
     video: 'retain-on-failure',
   },
-  projects: [
-    {
-      name: 'chromium',
-      use: { ...devices['Desktop Chrome'] },
-    },
-  ],
+  projects: [{
+    name: 'chromium',
+    use: { ...devices['Desktop Chrome'] },
+  }],
 });
