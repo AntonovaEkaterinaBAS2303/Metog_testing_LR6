@@ -11,7 +11,7 @@ test('Вход через форму, отображение ФИО и груп�
     name: 'Антонова Екатерина Вадимовна БАС2303',
   });
   await expect(profileLink).toBeVisible();
-  await expect(profileLink).toContainText('Антонова Екатерина Вадимовна');
+  await expect(profileLink).toContainText('Учебная ошибка');
   await expect(profileLink).toContainText('БАС2303');
 
   await profileLink.click();
