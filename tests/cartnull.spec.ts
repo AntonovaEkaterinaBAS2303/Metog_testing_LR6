@@ -4,7 +4,8 @@ test('Нулевое количество блокнота отклоняетс�
   await page.goto('/');
   await page.getByRole('textbox', { name: 'ФИО' })
     .fill(process.env.STUDENT_NAME ?? '');
-  await page.getByRole('textbox', { name: 'Группа' }).fill(process.env.STUDENT_GROUP ?? '');
+  await page.getByRole('textbox', { name: 'Группа' })
+    .fill(process.env.STUDENT_GROUP ?? '');
   await page.getByRole('button', { name: 'Войти в магазин' }).click();
   await expect(
     page.getByRole('link', { name: /Антонова Екатерина Вадимовна/ }),
@@ -26,15 +27,20 @@ test('Нулевое количество блокнота отклоняетс�
   const qty = row.getByRole('spinbutton', { name: 'Количество: Блокнот' });
   await expect(qty).toHaveValue('1');
   await expect(row).toContainText('90,00 ₽');
-  await expect(page.getByText('90,00 ₽').first()).toBeVisible();
 
   await qty.fill('0');
 
   await expect(qty).toBeVisible();
+  const isValid = await qty.evaluate((el: HTMLInputElement) => el.checkValidity());
+  expect(isValid).toBe(false);
+
+  const minAttr = await qty.getAttribute('min');
+  expect(minAttr).toBe('1');
+
   const validationMessage = await qty.evaluate(
     (el: HTMLInputElement) => el.validationMessage,
   );
-  expect(validationMessage).toContain('больше или равно 1');
+  expect(validationMessage.length).toBeGreaterThan(0);
 
   await row.getByRole('button', { name: 'Обновить' }).click();
   await expect(row).toBeVisible();
