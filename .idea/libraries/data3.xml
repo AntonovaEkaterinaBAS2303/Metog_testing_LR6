@@ -1,0 +1,12 @@
+<component name="libraryTable">
+  <library name="data3">
+    <CLASSES>
+      <root url="jar://$PROJECT_DIR$/runs/run2/report/data/b30e473683e858f90dec0802aa8ad9210f194946.zip!/" />
+      <root url="jar://$PROJECT_DIR$/runs/run2/report/data/d3616ce2813bb4ee3108233f332f2d07f4c57daa.zip!/" />
+      <root url="jar://$PROJECT_DIR$/runs/run2/report/data/1162b98fcb42a8f721c3d48c3b5abe390ba5690e.zip!/" />
+      <root url="jar://$PROJECT_DIR$/runs/run2/report/data/2969d027133f4e7295e01d5b16a73d07812dc970.zip!/" />
+    </CLASSES>
+    <JAVADOC />
+    <SOURCES />
+  </library>
+</component>
