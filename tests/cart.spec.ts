@@ -9,8 +9,8 @@ test.beforeEach(async ({ page }) => {
 
   await page.goto('/');
   await page.getByRole('textbox', { name: 'ФИО' })
-    .fill('Антонова Екатерина Вадимовна');
-  await page.getByRole('textbox', { name: 'Группа' }).fill('БАС2303');
+    .fill(process.env.STUDENT_NAME ?? '');
+  await page.getByRole('textbox', { name: 'Группа' }).fill(process.env.STUDENT_GROUP ?? '');
   await page.getByRole('button', { name: 'Войти в магазин' }).click();
   await expect(
     page.getByRole('link', { name: /Антонова Екатерина Вадимовна/ }),

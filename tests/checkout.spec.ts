@@ -9,8 +9,8 @@ test('Покупка 3 блокнотов и 1 ручки без промоко�
 
   await page.goto('/');
   await page.getByRole('textbox', { name: 'ФИО' })
-    .fill('Антонова Екатерина Вадимовна');
-  await page.getByRole('textbox', { name: 'Группа' }).fill('БАС2303');
+    .fill(process.env.STUDENT_NAME ?? '');
+  await page.getByRole('textbox', { name: 'Группа' }).fill(process.env.STUDENT_GROUP ?? '');
   await page.getByRole('button', { name: 'Войти в магазин' }).click();
   await expect(
     page.getByRole('link', { name: /Антонова Екатерина Вадимовна/ }),
@@ -81,7 +81,7 @@ test('Покупка 3 блокнотов и 1 ручки без промоко�
   await expect(discountRow.getByRole('definition')).toContainText('0,00 ₽');
 
   await page.getByRole('textbox', { name: 'Имя получателя' })
-    .fill('Антонова Екатерина Вадимовна');
+    .fill(process.env.STUDENT_NAME ?? '');
   await page.getByRole('textbox', { name: 'Адрес доставки' })
     .fill('г. Москва, ул. Тестовая, д. 1');
   await page.getByRole('button', { name: 'Оформить заказ' }).click();

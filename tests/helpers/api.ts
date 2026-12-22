@@ -4,8 +4,8 @@ export const BASE_URL = 'https://testing.mtuci.tech';
 export const API_URL = `${BASE_URL}/api/v1`;
 
 export const USER = {
-  fullName: 'Антонова Екатерина Вадимовна',
-  group: 'БАС2303',
+  fullName: process.env.STUDENT_NAME ?? '',
+  group: process.env.STUDENT_GROUP ?? '',
 };
 
 export const WORKSPACE_ID = process.env.WORKSPACE_ID ?? 'ВСТАВЬТЕ_СЮДА_workspace_id';
